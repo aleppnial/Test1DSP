@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html -->
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMJE3163 DSP – Animated Study Notes</title>
+  <link href="./SMJE3163 DSP – Animated Study Notes_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080d18;
+      --surf: #0f1624;
+      --surf2: #141e30;
+      --bord: #1e2d44;
+      --blue: #38bdf8;
+      --ora: #fb923c;
+      --pur: #a78bfa;
+      --grn: #34d399;
+      --yel: #fcd34d;
+      --red: #f87171;
+      --txt: #e2e8f0;
+      --mut: #64748b;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'IBM Plex Sans', sans-serif
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.75
+    }
+
+    header {
+      background: linear-gradient(160deg, #080d18 0%, #0f1e36 60%, #0a1628 100%);
+      border-bottom: 1px solid var(--bord);
+      padding: 38px 52px 30px;
+      position: relative;
+      overflow: hidden
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, rgba(56, 189, 248, .06) 0%, transparent 55%), radial-gradient(ellipse at 10% 90%, rgba(167, 139, 250, .06) 0%, transparent 55%);
+      pointer-events: none
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, .3);
+      padding: 3px 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase
+    }
+
+    header h1 {
+      font-size: 27px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.5px
+    }
+
+    header .sub {
+      color: var(--mut);
+      font-size: 13px;
+      margin-top: 5px;
+      font-family: var(--mono)
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 8px;
+      margin-top: 22px
+    }
+
+    .toc-item {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--bord);
+      border-radius: 4px;
+      padding: 9px 13px;
+      text-decoration: none;
+      transition: background .2s, border-color .2s
+    }
+
+    .toc-item:hover {
+      background: rgba(56, 189, 248, .06);
+      border-color: rgba(56, 189, 248, .3)
+    }
+
+    .toc-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--blue);
+      display: block;
+      letter-spacing: 1px
+    }
+
+    .toc-label {
+      font-size: 12px;
+      color: var(--txt);
+      font-weight: 600;
+      display: block;
+      margin-top: 2px
+    }
+
+    nav {
+      background: var(--surf);
+      border-bottom: 1px solid var(--bord);
+      padding: 0 52px;
+      display: flex;
+      overflow-x: auto;
+      position: sticky;
+      top: 0;
+      z-index: 100
+    }
+
+    nav a {
+      color: var(--mut);
+      text-decoration: none;
+      font-size: 11px;
+      font-family: var(--mono);
+      padding: 12px 13px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      letter-spacing: .5px;
+      transition: color .2s, border-color .2s
+    }
+
+    nav a:hover {
+      color: var(--blue);
+      border-bottom-color: var(--blue)
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 42px 52px 100px
+    }
+
+    .section {
+      margin-bottom: 64px
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--bord)
+    }
+
+    .sbadge {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--blue);
+      background: rgba(56, 189, 248, .08);
+      border: 1px solid rgba(56, 189, 248, .2);
+      padding: 4px 10px;
+      border-radius: 2px;
+      white-space: nowrap;
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    .section h2 {
+      font-size: 21px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .stitle {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 11px;
+      margin-top: 20px
+    }
+
+    .card {
+      background: var(--surf);
+      border: 1px solid var(--bord);
+      border-radius: 8px;
+      padding: 19px 23px;
+      margin-bottom: 13px
+    }
+
+    .card.bl {
+      border-left: 3px solid var(--blue)
+    }
+
+    .card.or {
+      border-left: 3px solid var(--ora)
+    }
+
+    .card.pu {
+      border-left: 3px solid var(--pur)
+    }
+
+    .card.gr {
+      border-left: 3px solid var(--grn)
+    }
+
+    .card.ye {
+      border-left: 3px solid var(--yel)
+    }
+
+    .card.re {
+      border-left: 3px solid var(--red)
+    }
+
+    .ctitle {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 9px
+    }
+
+    .card.bl .ctitle {
+      color: var(--blue)
+    }
+
+    .card.or .ctitle {
+      color: var(--ora)
+    }
+
+    .card.pu .ctitle {
+      color: var(--pur)
+    }
+
+    .card.gr .ctitle {
+      color: var(--grn)
+    }
+
+    .card.ye .ctitle {
+      color: var(--yel)
+    }
+
+    .card.re .ctitle {
+      color: var(--red)
+    }
+
+    .analogy {
+      background: rgba(167, 139, 250, .06);
+      border: 1px solid rgba(167, 139, 250, .18);
+      border-radius: 6px;
+      padding: 11px 15px;
+      margin: 11px 0;
+      font-size: 14px;
+      font-style: italic
+    }
+
+    .analogy::before {
+      content: '💡 Think of it this way: ';
+      font-style: normal;
+      font-weight: 600;
+      color: var(--pur)
+    }
+
+    .formula {
+      background: #060b14;
+      border: 1px solid var(--bord);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin: 9px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--blue);
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.6
+    }
+
+    .formula .d {
+      color: var(--mut)
+    }
+
+    .formula .h {
+      color: var(--yel)
+    }
+
+    .formula .g {
+      color: var(--grn)
+    }
+
+    .formula .o {
+      color: var(--ora)
+    }
+
+    .exb {
+      background: var(--surf2);
+      border: 1px solid var(--bord);
+      border-radius: 8px;
+      margin: 16px 0;
+      overflow: hidden
+    }
+
+    .exh {
+      background: rgba(56, 189, 248, .07);
+      border-bottom: 1px solid var(--bord);
+      padding: 10px 19px;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .extag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--blue);
+      color: #000;
+      padding: 2px 8px;
+      border-radius: 2px;
+      letter-spacing: 1px
+    }
+
+    .exq {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff
+    }
+
+    .exbody {
+      padding: 17px 19px
+    }
+
+    .ansb {
+      background: var(--surf2);
+      border: 1px solid var(--bord);
+      border-radius: 8px;
+      margin: 8px 0;
+      overflow: hidden
+    }
+
+    .ansh {
+      background: rgba(52, 211, 153, .07);
+      border-bottom: 1px solid var(--bord);
+      padding: 9px 19px;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .anstag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--grn);
+      color: #000;
+      padding: 2px 8px;
+      border-radius: 2px;
+      letter-spacing: 1px
+    }
+
+    .ansh span {
+      font-size: 13px;
+      color: var(--grn);
+      font-weight: 600
+    }
+
+    .ansbody {
+      padding: 17px 19px
+    }
+
+    .steps {
+      margin: 9px 0
+    }
+
+    .step {
+      display: flex;
+      gap: 11px;
+      margin-bottom: 11px;
+      align-items: flex-start
+    }
+
+    .snum {
+      background: var(--pur);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 3px
+    }
+
+    .sbody {
+      flex: 1;
+      font-size: 14px
+    }
+
+    .sbody strong {
+      color: #fff
+    }
+
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 9px 0
+    }
+
+    .tbl th {
+      background: rgba(56, 189, 248, .07);
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--bord)
+    }
+
+    .tbl td {
+      padding: 7px 12px;
+      border-bottom: 1px solid rgba(30, 45, 68, .6);
+      font-family: var(--mono);
+      font-size: 13px;
+      vertical-align: top
+    }
+
+    .tbl tr:last-child td {
+      border-bottom: none
+    }
+
+    .tbl td.yl {
+      color: var(--yel);
+      font-weight: 600
+    }
+
+    .tbl td.bl {
+      color: var(--blue)
+    }
+
+    .tbl td.gr {
+      color: var(--grn)
+    }
+
+    .g2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin: 11px 0
+    }
+
+    .g3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 13px;
+      margin: 11px 0
+    }
+
+    .warn {
+      background: rgba(251, 146, 60, .07);
+      border: 1px solid rgba(251, 146, 60, .22);
+      border-radius: 5px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      margin: 9px 0
+    }
+
+    .warn strong {
+      color: var(--ora)
+    }
+
+    .note {
+      background: rgba(252, 211, 77, .06);
+      border: 1px solid rgba(252, 211, 77, .2);
+      border-radius: 5px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      margin: 9px 0
+    }
+
+    .note strong {
+      color: var(--yel)
+    }
+
+    .good {
+      background: rgba(52, 211, 153, .06);
+      border: 1px solid rgba(52, 211, 153, .2);
+      border-radius: 5px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      margin: 9px 0
+    }
+
+    .good strong {
+      color: var(--grn)
+    }
+
+    p {
+      margin-bottom: 7px;
+      font-size: 14px
+    }
+
+    ul,
+    ol {
+      padding-left: 20px
+    }
+
+    li {
+      margin-bottom: 4px;
+      font-size: 14px
+    }
+
+    strong {
+      color: #fff
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--bord);
+      margin: 18px 0
+    }
+
+    /* ── ANIM WRAP ── */
+    .aw {
+      background: #060b14;
+      border: 1px solid var(--bord);
+      border-radius: 10px;
+      margin: 16px 0;
+      overflow: hidden
+    }
+
+    .atbar {
+      background: rgba(56, 189, 248, .07);
+      border-bottom: 1px solid var(--bord);
+      padding: 9px 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .alabel {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--blue);
+      letter-spacing: 1.5px;
+      text-transform: uppercase
+    }
+
+    .actrl {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      border: none;
+      transition: opacity .15s
+    }
+
+    .btn:hover {
+      opacity: .8
+    }
+
+    .bblu {
+      background: var(--blue);
+      color: #000
+    }
+
+    .bora {
+      background: var(--ora);
+      color: #000
+    }
+
+    .bgrn {
+      background: var(--grn);
+      color: #000
+    }
+
+    .bgry {
+      background: #1e2d44;
+      color: var(--txt);
+      border: 1px solid var(--bord)
+    }
+
+    .slwrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mut)
+    }
+
+    .slwrap input[type=range] {
+      width: 80px;
+      accent-color: var(--blue)
+    }
+
+    canvas {
+      display: block;
+      width: 100%
+    }
+
+    .aleg {
+      padding: 8px 17px 13px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .li2 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mut)
+    }
+
+    .ld {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .astat {
+      padding: 7px 17px 4px;
+      font-family: var(--mono);
+      font-size: 12px
+    }
+
+    @media(max-width:680px) {
+
+      .container,
+      nav,
+      header {
+        padding-left: 16px;
+        padding-right: 16px
+      }
+
+      .g2,
+      .g3 {
+        grid-template-columns: 1fr
+      }
+
+      .toc-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .atbar {
+        flex-direction: column;
+        align-items: flex-start
+      }
+    }
+  </style>
+  <style type="text/css" id="operaUserStyle"></style>
+</head>
+
+<body>
+
+  <header>
+    <div class="chip">SMJE3163 · Digital Signal Processing · Test Prep 2025/2026</div>
+    <h1>Test 1 DSP Study Notes — by Alep</h1>
+    <p class="sub">Visualisations · interactive animations · Full worked examples</p>
+    <div class="toc-grid">
+      <a class="toc-item" href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s1"><span
+          class="toc-num">MODULE 1</span><span class="toc-label">Sampling</span></a>
+      <a class="toc-item" href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s2"><span
+          class="toc-num">MODULE 2</span><span class="toc-label">Aliasing</span></a>
+      <a class="toc-item" href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s3"><span
+          class="toc-num">MODULE 3</span><span class="toc-label">DT Signals</span></a>
+      <a class="toc-item" href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s4"><span
+          class="toc-num">MODULE 4</span><span class="toc-label">Convolution</span></a>
+      <a class="toc-item" href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s5"><span
+          class="toc-num">MODULE 5</span><span class="toc-label">Z-Transform</span></a>
+      <a class="toc-item" href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s6"><span
+          class="toc-num">MODULE 6</span><span class="toc-label">DTFT</span></a>
+      <a class="toc-item" href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s7"><span
+          class="toc-num">MODULE 7</span><span class="toc-label">System Functions</span></a>
+      <a class="toc-item" href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s8"><span
+          class="toc-num">REF</span><span class="toc-label">Formula Sheet</span></a>
+    </div>
+  </header>
+
+  <nav>
+    <a href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s1">Sampling</a><a
+      href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s2">Aliasing</a><a
+      href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s3">DT Signals</a>
+    <a href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s4">Convolution</a><a
+      href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s5">Z-Transform</a><a
+      href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s6">DTFT</a>
+    <a href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s7">System Fn</a><a
+      href="file:///Users/aliffdanial/Downloads/DSP_Animated_Notes.html#s8">Quick Ref</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- ═══ MODULE 1: SAMPLING ═══ -->
+    <div class="section" id="s1">
+      <div class="section-header"><span class="sbadge">Module 1</span>
+        <h2>Time-Domain Sampling &amp; Reconstruction</h2>
+      </div>
+
+      <div class="card bl">
+        <div class="ctitle">What is Sampling?</div>
+        <p>Real signals (sound, radio) are <strong>continuous</strong> — they exist at every moment. Computers need
+          <strong>discrete snapshots</strong>. Sampling takes those snapshots at regular intervals called the
+          <strong>sampling rate Fₛ (Hz)</strong>.
+        </p>
+        <p style="margin-top:7px;">The animation below shows a continuous sine wave being "snapped" into discrete stems.
+          Drag the sliders to see how frequency and sampling rate interact.</p>
+      </div>
+      <div class="analogy">Like taking photos of a spinning wheel. Photo fast enough and you reconstruct the motion
+        perfectly. Too slow and the wheel appears to spin backwards — that's aliasing.</div>
+
+      <!-- ANIM 1 -->
+      <div class="aw">
+        <div class="atbar">
+          <span class="alabel">🎞 Anim 1 — Continuous → Sampled Signal</span>
+          <div class="actrl">
+            <div class="slwrap"><span>f₀:</span><input type="range" id="a1f0" min="1" max="8" value="3" step="0.5"><span
+                id="a1f0v">2.5 Hz</span></div>
+            <div class="slwrap"><span>Fₛ:</span><input type="range" id="a1fs" min="5" max="40" value="20" step="1"><span
+                id="a1fsv">20 Hz</span></div>
+            <button class="btn bblu" id="a1play">⏸ Pause</button>
+          </div>
+        </div>
+        <canvas id="c1" height="210" width="1748"></canvas>
+        <div class="aleg">
+          <div class="li2">
+            <div class="ld" style="background:#38bdf8"></div>Continuous x(t)
+          </div>
+          <div class="li2">
+            <div class="ld" style="background:#fb923c"></div>Sample stems x(n)
+          </div>
+          <div class="li2">
+            <div class="ld" style="background:#34d399"></div>Reconstructed (interpolated)
+          </div>
+        </div>
+      </div>
+
+      <div class="card bl">
+        <div class="ctitle">The Core Formula</div>
+        <p>When x(t)=cos(2πf₀t) is sampled at rate Fₛ, the digital signal is:</p>
+        <div class="formula">x(n) = cos(<span class="h">ω₀</span>·n) where <span class="h">ω₀ = 2πf₀/Fₛ</span>
+
+          <span class="d">→ To find f₀ from x(n): match the number inside cos(), solve f₀ = ω₀·Fₛ/(2π)</span>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 1</span><span class="exq">x(n)=cos(4π/5·n), Fₛ=1000 Hz. Find f₀.
+            (A1 Q1)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Step-by-step</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>Identify ω₀:</strong> x(n)=cos(4π/5·n) → ω₀ = 4π/5</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>Formula:</strong> ω₀ = 2πf₀/Fₛ → 4π/5 = 2πf₀/1000</div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody"><strong>Solve:</strong> f₀ = (4π/5 × 1000)/(2π) = 4000/10 = <strong>400 Hz</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ f₀ = 400 Hz</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 2</span><span class="exq">x(t)=A·cos(2π·1000·(t−τ)). Given x(0)=0
+            and x(0.25ms)=0.5, find A and τ. (A1 Q2)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Step-by-step</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>Use x(0)=0:</strong><br>A·cos(−2000πτ)=0 → cos(2000πτ)=0<br>2000πτ = π/2 →
+                    τ=0.25ms OR 2000πτ=3π/2 → τ=0.75ms</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>Use x(0.25ms)=0.5, try
+                      τ=0.25ms:</strong><br>A·cos(2π·1000·(0.25−0.25)×10⁻³)=A·cos(0)=A=0.5 ✓</div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody"><strong>Check τ=0.75ms:</strong> gives A=−0.5 (invalid since A is positive
+                    attenuation)</div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ A=0.5, τ=0.25 ms</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MODULE 2: ALIASING ═══ -->
+    <div class="section" id="s2">
+      <div class="section-header"><span class="sbadge">Module 2</span>
+        <h2>Nyquist Theorem &amp; Aliasing</h2>
+      </div>
+
+      <div class="card or">
+        <div class="ctitle">Nyquist-Shannon Theorem</div>
+        <div class="formula">Must sample at TWICE the max frequency: <span class="h">Fₛ ≥ 2·f_max</span>
+
+          If Fₛ &lt; 2·f₀ → <span class="o">ALIASING</span> (signal reconstructed at wrong frequency!)
+
+          Alias frequency: <span class="h">f_alias = |f₀ − k·Fₛ|</span>
+          (pick integer k so that 0 ≤ f_alias ≤ Fₛ/2)</div>
+      </div>
+      <div class="analogy">A film runs at 24 frames/sec. A car wheel spinning at 25 rev/sec looks like it's spinning at
+        1 rev/sec backwards — that 1 Hz is the alias of 25 Hz at 24 Hz sampling rate.</div>
+
+      <!-- ANIM 2 -->
+      <div class="aw">
+        <div class="atbar">
+          <span class="alabel">🎞 Anim 2 — Aliasing Visualiser (drag sliders!)</span>
+          <div class="actrl">
+            <div class="slwrap"><span>f₀:</span><input type="range" id="a2f0" min="0.3" max="5" value="1.5"
+                step="0.1"><span id="a2f0v">1.5 Hz</span></div>
+            <div class="slwrap"><span>Fₛ:</span><input type="range" id="a2fs" min="1" max="8" value="4" step="0.5"><span
+                id="a2fsv">4 Hz</span></div>
+            <button class="btn bora" id="a2play">⏸ Pause</button>
+          </div>
+        </div>
+        <canvas id="c2" height="230" width="1748"></canvas>
+        <div id="a2stat" class="astat" style="color: rgb(52, 211, 153);">✓ No aliasing. f₀=1.5Hz ≤ Fₛ/2=2.0Hz → Perfect
+          reconstruction</div>
+        <div class="aleg">
+          <div class="li2">
+            <div class="ld" style="background:#38bdf8"></div>Original x(t)=cos(2πf₀t)
+          </div>
+          <div class="li2">
+            <div class="ld" style="background:#fb923c"></div>Sample points
+          </div>
+          <div class="li2">
+            <div class="ld" style="background:#f87171"></div>Alias — what LPF outputs
+          </div>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 3</span><span class="exq">Sample x(t)=cos(1.2πt) at Fₛ=1 Hz. What
+            does the reconstructed signal look like? (A1 Q4)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Aliasing worked example</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>Find f₀:</strong> cos(1.2πt)=cos(2π·0.6·t) → f₀=0.6 Hz</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>Check Nyquist:</strong> Need Fₛ≥2×0.6=1.2 Hz, but Fₛ=1 Hz&lt;1.2 Hz →
+                    <strong>ALIASING!</strong>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody"><strong>Find alias (k=1):</strong> f_alias=|0.6−1×1|=0.4 Hz (≤Fₛ/2=0.5 Hz ✓)</div>
+                </div>
+                <div class="step">
+                  <div class="snum">4</div>
+                  <div class="sbody"><strong>Reconstructed:</strong> x̂(t)=cos(2π×0.4×t)=cos(0.8πt)</div>
+                </div>
+              </div>
+              <div class="warn"><strong>⚠ LPF outputs 0.4 Hz, but real signal was 0.6 Hz. Wrong reconstruction due to
+                  aliasing!</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 4</span><span class="exq">Sample x(t)=cos(20πt) at Fₛ=40 Hz. Does
+            aliasing occur? (A1 Q5)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>No aliasing case</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>f₀:</strong> cos(20πt)=cos(2π·10·t) → f₀=10 Hz</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>Nyquist check:</strong> Need Fₛ≥2×10=20 Hz. Fₛ=40 Hz≥20 Hz → <strong>No
+                      aliasing!</strong></div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody"><strong>Spectrum of y(t):</strong> Copies of X(F) appear at 0,±40,±80... Hz centred
+                    on ±10 Hz → copies at ...,−50,−30,+10,+30,+50,...</div>
+                </div>
+                <div class="step">
+                  <div class="snum">4</div>
+                  <div class="sbody"><strong>LPF (cutoff=20 Hz) keeps only ±10 Hz → x̂(t)=cos(20πt) ✓</strong></div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ Perfect reconstruction since Fₛ=2×f_max</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MODULE 3: DT SIGNALS ═══ -->
+    <div class="section" id="s3">
+      <div class="section-header"><span class="sbadge">Module 3</span>
+        <h2>Discrete-Time Signals</h2>
+      </div>
+
+      <div class="card bl">
+        <div class="ctitle">What is a DT Signal?</div>
+        <p>A discrete-time signal is just a <strong>sequence of numbers</strong>, one for each integer time index n. On
+          a graph, each value is drawn as a vertical <strong>stem</strong>. There is nothing between the stems — only at
+          integer n values.</p>
+      </div>
+
+      <!-- ANIM 3 -->
+      <div class="aw">
+        <div class="atbar">
+          <span class="alabel">🎞 Anim 3 — DT Signal Explorer</span>
+          <div class="actrl">
+            <button class="btn bblu" onclick="setSig(&#39;delta&#39;)">δ(n)</button>
+            <button class="btn bgry" onclick="setSig(&#39;step&#39;)">u(n)</button>
+            <button class="btn bgry" onclick="setSig(&#39;rect&#39;)">u(n)−u(n−6)</button>
+            <button class="btn bgry" onclick="setSig(&#39;decay&#39;)">0.5ⁿu(n)</button>
+            <button class="btn bgry" onclick="setSig(&#39;grow&#39;)">2ⁿu(n)</button>
+            <button class="btn bgry" onclick="setSig(&#39;sine&#39;)">sin(0.2πn)</button>
+            <button class="btn bgry" onclick="setSig(&#39;neg&#39;)">−0.5ⁿu(n)</button>
+            <button class="btn bgry" onclick="setSig(&#39;custom&#39;)">2δ(n+1)+δ(n)−2δ(n−1)</button>
+          </div>
+        </div>
+        <canvas id="c3" height="230" width="1748"></canvas>
+        <div id="c3desc" class="astat" style="color:var(--mut);">Unit Sample δ(n): value 1 at n=0, zero everywhere else.
+          The fundamental building block — every signal is a sum of these.</div>
+      </div>
+
+      <div class="g2">
+        <div class="card bl">
+          <div class="ctitle">δ(n) Unit Sample</div>
+          <div class="formula">δ(n) = 1 if n=0
+            δ(n) = 0 if n≠0</div>
+          <p>One spike at zero. Like a single "ping." Every signal is built from these.</p>
+        </div>
+        <div class="card gr">
+          <div class="ctitle">u(n) Unit Step</div>
+          <div class="formula">u(n) = 1 if n≥0
+            u(n) = 0 if n&lt;0</div>
+          <p>Turns ON at n=0, stays on forever. Like flipping a switch.</p>
+        </div>
+      </div>
+      <div class="note"><strong>📌 Key identities:</strong> u(n)−u(n−1)=δ(n) | u(n)−u(n−N) = N ones from n=0 to n=N−1
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 5</span><span class="exq">Sketch and express x(n)={2 for −2≤n≤4} in
+            array form and weighted sum. (A2 Q1.2-i)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Step-by-step</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>All nonzero values are 2, from n=−2 to n=4 (7 values total)</strong></div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>A) Array format</strong> (arrow ↑ marks n=0):<div class="formula">x(n) =
+                      {2, 2, <span class="h">2</span>, 2, 2, 2, 2}
+                      <span class="h">↑ n=0</span>
+                      (n=−2,−1, 0, 1, 2, 3, 4)
+                    </div>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody"><strong>B) Weighted sum</strong> (one δ term per nonzero sample):<div
+                      class="formula">x(n) = 2δ(n+2)+2δ(n+1)+2δ(n)
+                      +2δ(n−1)+2δ(n−2)+2δ(n−3)+2δ(n−4)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="note"><strong>Remember:</strong> δ(n+k) spikes at n=−k (shift inside positive = left on graph)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MODULE 4: CONVOLUTION ═══ -->
+    <div class="section" id="s4">
+      <div class="section-header"><span class="sbadge">Module 4</span>
+        <h2>LTI Systems &amp; Discrete Convolution</h2>
+      </div>
+
+      <div class="card bl">
+        <div class="ctitle">What is Convolution?</div>
+        <p>Convolution finds the output y(n) of an LTI system given input x(n) and impulse response h(n). The key idea:
+          <strong>flip h, slide it across x, multiply at each overlap, sum.</strong>
+        </p>
+        <div class="formula">y(n) = x(n) * h(n) = Σ x(k) · h(n−k)
+          Output length = length(x) + length(h) − 1</div>
+      </div>
+      <div class="analogy">Pour sand from a moving truck: x(n) = how much sand dropped at each position. h(n) = how the
+        wind spreads each pile. The final ground shape y(n) is the convolution — every truck drop leaves a "h-shaped"
+        pile, all added together.</div>
+
+      <!-- ANIM 4 -->
+      <div class="aw">
+        <div class="atbar">
+          <span class="alabel">🎞 Anim 4 — Convolution Step-by-Step (flip &amp; slide)</span>
+          <div class="actrl">
+            <button class="btn bgry" onclick="setCP(1)">h={1,−1}, x={1,2,1}</button>
+            <button class="btn bgry" onclick="setCP(2)">h={1,1}, x={1,2,1}</button>
+            <button class="btn bgrn" id="cprev">◀ Prev</button>
+            <button class="btn bblu" id="cnext">Next ▶</button>
+            <button class="btn bora" id="cauto">▶ Auto</button>
+          </div>
+        </div>
+        <canvas id="c4" height="310" width="1748"></canvas>
+        <div id="c4stat" class="astat" style="color:var(--blue);">Step n=0: multiply overlapping samples, sum = 1 →
+          y(0)=1 | Full result: {1, 1, -1, -1}</div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 6</span><span class="exq">Find y(n)=x(n)*h(n), h={1,−1}, x={1,2,1}.
+            (A2 Q2.2-i)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Analytical (polynomial) method</span></div>
+            <div class="ansbody">
+              <div class="formula"> x: 1 2 1
+                × h: 1 −1
+                ─────────────────────
+                Row 1: 1 2 1 (×h[0]=+1, no shift)
+                Row 2: −1 −2 −1 (×h[1]=−1, shift right by 1)
+                ─────────────────────
+                y: 1 1 −1 −1</div>
+              <div class="steps" style="margin-top:11px;">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody">y(0)=1×1=<strong>1</strong></div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody">y(1)=1×2+(−1)×1=2−1=<strong>1</strong></div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody">y(2)=1×1+(−1)×2=1−2=<strong>−1</strong></div>
+                </div>
+                <div class="step">
+                  <div class="snum">4</div>
+                  <div class="sbody">y(3)=(−1)×1=<strong>−1</strong></div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ y(n) = {1, 1, −1, −1}</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 7</span><span class="exq">Find y(n)=x(n)*h(n), h={1,1}, x={1,2,1}.
+            (A2 Q2.2-ii)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Step-by-step</span></div>
+            <div class="ansbody">
+              <table class="tbl">
+                <tbody>
+                  <tr>
+                    <th>n</th>
+                    <th>Calculation</th>
+                    <th>y(n)</th>
+                  </tr>
+                  <tr>
+                    <td class="yl">0</td>
+                    <td>1×1</td>
+                    <td class="gr">1</td>
+                  </tr>
+                  <tr>
+                    <td class="yl">1</td>
+                    <td>1×2+1×1=2+1</td>
+                    <td class="gr">3</td>
+                  </tr>
+                  <tr>
+                    <td class="yl">2</td>
+                    <td>1×1+1×2=1+2</td>
+                    <td class="gr">3</td>
+                  </tr>
+                  <tr>
+                    <td class="yl">3</td>
+                    <td>1×1</td>
+                    <td class="gr">1</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="good" style="margin-top:9px;"><strong>✓ y(n) = {1, 3, 3, 1}</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 8</span><span class="exq">Find h(n) for y(n)=x(n)+x(n−1). (A2
+            Q2.1-ii)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Finding impulse response</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>To find h(n), set x(n)=δ(n):</strong><br>y(n) = δ(n)+δ(n−1)</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>That IS
+                      h(n):</strong><br>h(0)=δ(0)+δ(−1)=1+0=1<br>h(1)=δ(1)+δ(0)=0+1=1<br>h(n)=0 for all other n</div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ h(n) = {1, 1} — a 2-point moving average!</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MODULE 5: Z-TRANSFORM ═══ -->
+    <div class="section" id="s5">
+      <div class="section-header"><span class="sbadge">Module 5</span>
+        <h2>Z-Transform &amp; Inverse Z-Transform</h2>
+      </div>
+
+      <div class="card bl">
+        <div class="ctitle">What is the Z-Transform?</div>
+        <p>Converts a signal x(n) into an algebraic function X(z). Turns convolution into multiplication. Turns
+          difference equations into algebra — much easier to solve!</p>
+        <div class="formula">X(z) = Σ x(n)·z⁻ⁿ <span class="d">(sum from n=−∞ to +∞)</span>
+
+          <span class="d">Key idea: z⁻¹ means "delay by 1 sample"
+            So Z{x(n−k)} = z⁻ᵏ·X(z)</span>
+        </div>
+      </div>
+      <div class="analogy">z⁻¹ is like a tape delay button. Press it once = hear signal 1 sample later. The Z-transform
+        counts up all the delayed echoes of your signal and packages them into one tidy formula.</div>
+
+      <div class="stitle">Common Z-Transform Pairs (Memorise!)</div>
+      <div class="card">
+        <table class="tbl">
+          <tbody>
+            <tr>
+              <th>x(n)</th>
+              <th>X(z)</th>
+              <th>ROC</th>
+            </tr>
+            <tr>
+              <td class="bl">δ(n)</td>
+              <td class="bl">1</td>
+              <td>All z</td>
+            </tr>
+            <tr>
+              <td class="bl">δ(n−k)</td>
+              <td class="bl">z⁻ᵏ</td>
+              <td>z≠0</td>
+            </tr>
+            <tr>
+              <td class="bl">u(n)</td>
+              <td class="bl">1/(1−z⁻¹) = z/(z−1)</td>
+              <td>|z|&gt;1</td>
+            </tr>
+            <tr>
+              <td class="bl">aⁿu(n)</td>
+              <td class="bl">1/(1−az⁻¹) = z/(z−a)</td>
+              <td>|z|&gt;|a|</td>
+            </tr>
+            <tr>
+              <td class="bl">−aⁿu(−n−1)</td>
+              <td class="bl">z/(z−a)</td>
+              <td>|z|&lt;|a|</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note" style="margin-top:9px;"><strong>ROC tip:</strong> |z|&gt;|a| → causal (right-sided).
+          |z|&lt;|a| → anti-causal (left-sided). The ROC tells you which sequence it is when two functions look the
+          same!</div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 9</span><span class="exq">Find X(z) for x(n)=δ(n)+(0.2)ⁿu(n). (A2
+            Q3.1-i)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Forward Z-transform</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>Split into two known pairs:</strong><br>Z{δ(n)}=1 and
+                    Z{(0.2)ⁿu(n)}=z/(z−0.2), |z|&gt;0.2</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>Add (linearity):</strong> X(z)=1+z/(z−0.2)</div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody"><strong>Combine:</strong> X(z)=(z−0.2+z)/(z−0.2)=(2z−0.2)/(z−0.2)</div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ X(z)=(2z−0.2)/(z−0.2), |z|&gt;0.2</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stitle">Inverse Z-Transform — Partial Fraction Expansion (PFE)</div>
+      <div class="card or">
+        <div class="ctitle">PFE Method</div>
+        <div class="formula">H(z)/z = A/(z−p₁) + B/(z−p₂) + ...
+
+          A = (z−p₁)·H(z)/z|_{z=p₁} ← "cover up" (z−p₁), set z=p₁
+          B = (z−p₂)·H(z)/z|_{z=p₂}
+
+          → h(n) = [A·p₁ⁿ + B·p₂ⁿ]·u(n) for |z|&gt;max(|p₁|,|p₂|)</div>
+        <div class="warn"><strong>⚠ If numerator degree ≥ denominator degree: do polynomial long division FIRST to
+            extract a whole part, then apply PFE to the remainder.</strong></div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 10</span><span class="exq">Find h(n): H(z)=(z+1)/[(z−0.6)(z−0.2)],
+            |z|&gt;0.6. (A2 Q3.2-i)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>PFE step-by-step</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>Divide by z:</strong>
+                    <div class="formula">H(z)/z=(z+1)/[z(z−0.6)(z−0.2)]=A/z+B/(z−0.6)+C/(z−0.2)</div>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>Find A (pole at
+                      z=0):</strong><br>A=z·H(z)/z|_{z=0}=(0+1)/[(−0.6)(−0.2)]=1/0.12≈8.33</div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody"><strong>Find B (pole at
+                      z=0.6):</strong><br>B=(z−0.6)·H(z)/z|_{z=0.6}=(1.6)/[0.6×0.4]=1.6/0.24≈6.67</div>
+                </div>
+                <div class="step">
+                  <div class="snum">4</div>
+                  <div class="sbody"><strong>Find C (pole at
+                      z=0.2):</strong><br>C=(z−0.2)·H(z)/z|_{z=0.2}=(1.2)/[0.2×(−0.4)]=1.2/(−0.08)=−15</div>
+                </div>
+                <div class="step">
+                  <div class="snum">5</div>
+                  <div class="sbody"><strong>Inverse transform:</strong>
+                    <div class="formula">h(n) = 8.33·δ(n) + 6.67·(0.6)ⁿ·u(n) − 15·(0.2)ⁿ·u(n)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stitle">Inverse Z-Transform — Long Division</div>
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 11</span><span class="exq">Find h(n) by long division:
+            H(z)=(1+z⁻¹−6z⁻²)/(1−2z⁻¹). (A2 Q3.3-i)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Long division in z⁻¹ — always write in z⁻¹ form
+                first!</span></div>
+            <div class="ansbody">
+              <div class="formula">Divide (1 + z⁻¹ − 6z⁻²) ÷ (1 − 2z⁻¹):
+
+                Step 1: 1÷1 = <span class="h">1</span>
+                1×(1−2z⁻¹) = 1−2z⁻¹
+                Subtract: (1+z⁻¹−6z⁻²)−(1−2z⁻¹) = 3z⁻¹−6z⁻²
+
+                Step 2: 3z⁻¹÷1 = <span class="h">3z⁻¹</span>
+                3z⁻¹×(1−2z⁻¹) = 3z⁻¹−6z⁻²
+                Subtract: (3z⁻¹−6z⁻²)−(3z⁻¹−6z⁻²) = <span class="g">0</span> ← DONE!
+
+                H(z) = 1 + 3z⁻¹ → <span class="g">h(n) = {1, 3}</span></div>
+              <div class="good"><strong>✓ h(n)={1,3,0,0,...}. Zero remainder = finite-length (FIR) signal!</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MODULE 6: DTFT ═══ -->
+    <div class="section" id="s6">
+      <div class="section-header"><span class="sbadge">Module 6</span>
+        <h2>Discrete-Time Fourier Transform (DTFT)</h2>
+      </div>
+
+      <div class="card bl">
+        <div class="ctitle">What is the DTFT?</div>
+        <p>The DTFT reveals the <strong>frequency content</strong> of a signal. Substitute z=e^{jω} into the Z-transform
+          (evaluating on the unit circle). The magnitude |X(ω)| tells you how strong each frequency is.</p>
+        <div class="formula">X(ω) = Σ x(n)·e^{−jωn}
+
+          • X(ω) is always periodic with period 2π
+          • ω=0 → DC (zero freq) • ω=π → max freq (Fₛ/2)
+          • Euler: e^{jθ}+e^{−jθ}=2cos(θ) ← use this all the time!</div>
+      </div>
+      <div class="analogy">A prism splits white light into a rainbow of colours. The DTFT splits a signal into its
+        frequency "colours", showing which ones are present and how loud each one is.</div>
+
+      <!-- ANIM 5 -->
+      <div class="aw">
+        <div class="atbar">
+          <span class="alabel">🎞 Anim 5 — DTFT Amplitude Spectrum |X(ω)|</span>
+          <div class="actrl">
+            <button class="btn bblu" onclick="setDF(&#39;d5&#39;)">δ(n−5)+δ(n+5)</button>
+            <button class="btn bgry" onclick="setDF(&#39;r2&#39;)">x={1,1}</button>
+            <button class="btn bgry" onclick="setDF(&#39;e95&#39;)">0.95ⁿu(n)</button>
+            <button class="btn bgry" onclick="setDF(&#39;e5&#39;)">0.5ⁿu(n)</button>
+            <button class="btn bgry" onclick="setDF(&#39;d0&#39;)">δ(n)</button>
+          </div>
+        </div>
+        <canvas id="c5" height="230" width="1748"></canvas>
+        <div id="c5desc" class="astat" style="color:var(--blue);">|X(ω)| = |2cos(5ω)| — oscillates between 0 and 2,
+          period = 2π/5. Notches at ω=π/10, 3π/10, ...</div>
+        <div class="aleg">
+          <div class="li2">
+            <div class="ld" style="background:#38bdf8"></div>|X(ω)| amplitude
+          </div>
+          <div class="li2">
+            <div class="ld" style="background:#34d399;height:3px;width:20px;border-radius:0;"></div>Sweeping frequency ω
+          </div>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 12</span><span class="exq">Find X(ω) for x(n)=δ(n−5)+δ(n+5). (A2
+            Q4.1-i)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Using Euler's formula</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody">Z{δ(n−5)}=e^{−j5ω}, Z{δ(n+5)}=e^{+j5ω}</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody">X(ω)=e^{−j5ω}+e^{j5ω}=<strong>2cos(5ω)</strong> (Euler!)</div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody">|X(ω)|=|2cos(5ω)|. Peak=2 at ω=0,π/5,2π/5... Zeros at ω=π/10,3π/10...</div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ |X(ω)|=|2cos(5ω)|</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 13</span><span class="exq">Find |X(ω)| for x(n)={1,1}. (A2
+            Q4.1-ii)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Step-by-step</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody">X(ω)=1·e^{0}+1·e^{−jω}=1+e^{−jω}</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody">Factor: X(ω)=e^{−jω/2}(e^{jω/2}+e^{−jω/2})=e^{−jω/2}·2cos(ω/2)</div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody">|X(ω)|=|e^{−jω/2}|·|2cos(ω/2)|=<strong>2|cos(ω/2)|</strong><br>ω=0: |X|=2 (max).
+                    ω=π: |X|=0 (zero).</div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ |X(ω)|=2|cos(ω/2)| — Low-pass shape</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 14</span><span class="exq">Find |X(ω)| for x(n)=(0.95)ⁿu(n). (A2
+            Q4.1-iii)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Step-by-step</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody">Z-transform pair: X(ω)=1/(1−0.95e^{−jω})</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody">|X(ω)|=1/|1−0.95e^{−jω}|=1/√(1.9025−1.9cosω)</div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody">ω=0: |X(0)|=1/(1−0.95)=1/0.05=<strong>20</strong><br>ω=π:
+                    |X(π)|=1/(1+0.95)=1/1.95≈<strong>0.513</strong></div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ Very strong at DC (gain=20), weak at high frequencies — a low-pass
+                  shape</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MODULE 7: SYSTEM FUNCTIONS ═══ -->
+    <div class="section" id="s7">
+      <div class="section-header"><span class="sbadge">Module 7</span>
+        <h2>System Functions, Poles, Zeros &amp; Frequency Response</h2>
+      </div>
+
+      <div class="card bl">
+        <div class="ctitle">Finding H(z) from a Difference Equation</div>
+        <p>Z-transform both sides. Z{y(n−k)}=z⁻ᵏY(z). Group Y on one side, X on the other. H(z)=Y(z)/X(z).</p>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 15</span><span class="exq">y(n)=0.2y(n−1)+x(n). Find H(z), |H(π)|,
+            ∠H(π), and the output to x(n)=cos(πn). (A2 Q4.4 — full marks question!)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Complete walkthrough — most important
+                example</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>Part (i) — H(z):</strong><br>Z-transform:
+                    Y(z)=0.2z⁻¹Y(z)+X(z)<br>Y(z)(1−0.2z⁻¹)=X(z)<div class="formula">H(z) = 1/(1−0.2z⁻¹) = z/(z−0.2)
+                    </div>Pole at z=0.2 (|0.2|&lt;1 → stable ✓)</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>Part (ii) — Evaluate at ω=π, i.e. z=e^{jπ}=−1:</strong>
+                    <div class="formula">H(π) = 1/(1−0.2·e^{−jπ})
+                      = 1/(1−0.2·(−1))
+                      = 1/(1+0.2) = 1/1.2
+
+                      |H(π)| = 1/1.2 ≈ 0.833
+                      ∠H(π) = 0° (result is real and positive → no phase shift)</div>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody"><strong>Part (iii) — Output for x(n)=cos(πn):</strong><br>Frequency ω₀=π, amplitude
+                    A=1. Use:<div class="formula">y(n) = A·|H(ω₀)|·cos(ω₀n + ∠H(ω₀))
+                      = 1×0.833×cos(πn+0°)
+                      = <span class="h">0.833·cos(πn)</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ Same frequency, amplitude scaled down to 0.833, no phase change.</strong>
+              </div>
+              <div class="note" style="margin-top:9px;"><strong>Physical meaning:</strong> This is a first-order
+                low-pass filter (IIR). High-freq signals (ω=π) are attenuated. DC (ω=0) passes with gain 1/(1−0.2)=1.25.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card gr">
+          <div class="ctitle">Zeros</div>
+          <p>Set <strong>numerator=0</strong>. Where H(z)=0. Mark with ○ on z-plane.</p>
+        </div>
+        <div class="card re">
+          <div class="ctitle">Poles</div>
+          <p>Set <strong>denominator=0</strong>. Where H(z)=∞. Mark with × on z-plane.</p>
+          <p style="margin-top:5px;"><strong>Stable: all |poles|&lt;1</strong> (inside unit circle)</p>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 16</span><span class="exq">Find poles and zeros of
+            H(z)=(1+0.2z⁻¹)/(1−z⁻¹+0.5z⁻²). (A2 Q4.3-i)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Step-by-step</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>Multiply top and bottom by z² to get z form:</strong>
+                    <div class="formula">H(z) = z(z+0.2)/(z²−z+0.5)</div>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>Zeros (numerator=0):</strong><br>z(z+0.2)=0 → <strong>z=0</strong> and
+                    <strong>z=−0.2</strong>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody"><strong>Poles (denominator=0), use quadratic
+                      formula:</strong><br>z=(1±√(1−2))/2=(1±j)/2<div class="formula">Poles: z=0.5+j0.5 and z=0.5−j0.5
+                      |poles|=√(0.25+0.25)=0.707 &lt; 1 → Stable! ✓</div>
+                  </div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ Zeros: z=0, z=−0.2 | Poles: z=0.5±j0.5 | Stable!</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exb">
+        <div class="exh"><span class="extag">EXAMPLE 17</span><span class="exq">Find H(z) for y(n)=−y(n−1)+x(n)−x(n−5).
+            (A2 Q4.2-i)</span></div>
+        <div class="exbody">
+          <div class="ansb">
+            <div class="ansh"><span class="anstag">ANSWER</span><span>Step-by-step</span></div>
+            <div class="ansbody">
+              <div class="steps">
+                <div class="step">
+                  <div class="snum">1</div>
+                  <div class="sbody"><strong>Z-transform both sides:</strong><br>Y(z)=−z⁻¹Y(z)+X(z)−z⁻⁵X(z)</div>
+                </div>
+                <div class="step">
+                  <div class="snum">2</div>
+                  <div class="sbody"><strong>Group Y(z):</strong><br>Y(z)(1+z⁻¹)=X(z)(1−z⁻⁵)</div>
+                </div>
+                <div class="step">
+                  <div class="snum">3</div>
+                  <div class="sbody">
+                    <div class="formula">H(z)=(1−z⁻⁵)/(1+z⁻¹)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="good"><strong>✓ H(z)=(1−z⁻⁵)/(1+z⁻¹)</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ QUICK REF ═══ -->
+    <div class="section" id="s8">
+      <div class="section-header"><span class="sbadge">Ref</span>
+        <h2>Formula Sheet &amp; Exam Survival Guide</h2>
+      </div>
+      <div class="g2">
+        <div class="card bl">
+          <div class="ctitle">Sampling</div>
+          <div class="formula">ω₀ = 2πf₀/Fₛ
+            Nyquist: Fₛ ≥ 2·f_max
+            f_alias = |f₀ − k·Fₛ|
+            LPF cutoff = Fₛ/2</div>
+        </div>
+        <div class="card or">
+          <div class="ctitle">Convolution</div>
+          <div class="formula">y(n) = Σ x(k)·h(n−k)
+            Len = L(x)+L(h)−1
+            Flip h, slide, multiply, sum</div>
+        </div>
+        <div class="card pu">
+          <div class="ctitle">Z-Transform</div>
+          <div class="formula">Z{x(n−k)} = z⁻ᵏX(z)
+            aⁿu(n) ↔ z/(z−a)
+            H(z) = Y(z)/X(z)
+            Stable: all |poles|&lt;1</div>
+        </div>
+        <div class="card gr">
+          <div class="ctitle">Frequency Response</div>
+          <div class="formula">H(ω)=H(z)|_{z=e^jω}
+            e^{jπ}=−1, e^{j2π}=1
+            y(n)=|H(ω)|·cos(ωn+∠H)
+            |X(ω)| periodic, period 2π</div>
+        </div>
+        <div class="card ye">
+          <div class="ctitle">Euler's Formula</div>
+          <div class="formula">e^{jθ}+e^{−jθ} = 2cos(θ)
+            e^{jθ}−e^{−jθ} = 2j·sin(θ)
+            |e^{jθ}| = 1 always</div>
+        </div>
+        <div class="card re">
+          <div class="ctitle">Common Mistakes</div>
+          <ul style="font-size:13px;margin-top:4px;">
+            <li>Forgetting u(n) in Z-pairs (check ROC!)</li>
+            <li>Not doing long div before PFE</li>
+            <li>Flipping x instead of h in convolution</li>
+            <li>Aliasing: compare f₀ vs Fₛ/2 (not Fₛ)</li>
+            <li>Dropping phase in frequency response output</li>
+            <li>No ↑ arrow on array format for n=0</li>
+            <li>δ(n+k) → spikes at n=−k (not +k!)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="g3" style="margin-top:12px;">
+        <div class="card bl">
+          <div class="ctitle">sin(0.2πn) values</div>
+          <div class="formula" style="font-size:11.5px;">n=0: 0
+            n=1: sin(36°)≈0.588
+            n=2: sin(72°)≈0.951
+            n=3: sin(108°)≈0.951
+            n=4: sin(144°)≈0.588
+            n=5: sin(180°)=0
+            (mirror for negative n)</div>
+        </div>
+        <div class="card gr">
+          <div class="ctitle">0.5ⁿ values (n≥0)</div>
+          <div class="formula" style="font-size:11.5px;">n=0: 1.000
+            n=1: 0.500
+            n=2: 0.250
+            n=3: 0.125
+            n=4: 0.0625
+            n=5: 0.03125
+            n&lt;0: 0 (×u(n))</div>
+        </div>
+        <div class="card or">
+          <div class="ctitle">2ⁿ values (n≥0)</div>
+          <div class="formula" style="font-size:11.5px;">n=0: 1
+            n=1: 2
+            n=2: 4
+            n=3: 8
+            n=4: 16
+            n=5: 32
+            n&lt;0: 0 (×u(n))</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+
+  <!-- ════════════════════════════
+     JAVASCRIPT — ALL 5 ANIMATIONS
+════════════════════════════ -->
+  <script>
+    const C = { bg: '#060b14', surf: '#0f1624', bord: '#1e2d44', blue: '#38bdf8', ora: '#fb923c', pur: '#a78bfa', grn: '#34d399', yel: '#fcd34d', red: '#f87171', mut: '#64748b', wht: '#e2e8f0' };
+
+    function setup(id) {
+      const cv = document.getElementById(id);
+      const r = window.devicePixelRatio || 1;
+      const rect = cv.getBoundingClientRect();
+      cv.width = rect.width * r; cv.height = cv.offsetHeight * r;
+      const ctx = cv.getContext('2d'); ctx.scale(r, r);
+      return { ctx, w: rect.width, h: cv.offsetHeight };
+    }
+    function clr(ctx, w, h) { ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h); }
+
+    /* ── ANIM 1: SAMPLING ── */
+    (function () {
+      const a1f0 = document.getElementById('a1f0'), a1fs = document.getElementById('a1fs');
+      const a1f0v = document.getElementById('a1f0v'), a1fsv = document.getElementById('a1fsv');
+      const btn = document.getElementById('a1play');
+      let run = true, t0 = null, raf;
+      a1f0.oninput = () => a1f0v.textContent = a1f0.value + ' Hz';
+      a1fs.oninput = () => a1fsv.textContent = a1fs.value + ' Hz';
+      btn.onclick = () => { run = !run; btn.textContent = run ? '⏸ Pause' : '▶ Play'; if (run) { t0 = null; loop(performance.now()); } };
+      function draw(ts) {
+        const { ctx, w, h } = setup('c1'); clr(ctx, w, h);
+        const f0 = +a1f0.value, fs = +a1fs.value, T = 2, ox = 42, oy = h / 2, pw = w - ox - 16;
+        const ph = run ? ((ts - (t0 || ts)) / 1000) * 1.5 : 0;
+        if (run && !t0) t0 = ts;
+        // axes
+        ctx.strokeStyle = C.bord; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+        ctx.fillStyle = C.mut; ctx.font = '10px IBM Plex Mono,monospace';
+        ctx.fillText('t', w - 14, oy - 6); ctx.fillText('x', ox + 4, 13);
+        ctx.fillText(`f₀=${f0}Hz  Fₛ=${fs}Hz`, ox + 6, 15);
+        // continuous
+        ctx.beginPath(); ctx.strokeStyle = C.blue; ctx.lineWidth = 1.8;
+        for (let px = 0; px <= pw; px++) {
+          const t = (px / pw) * T, y = Math.cos(2 * Math.PI * f0 * (t + ph));
+          const sy = oy - y * (oy - 22);
+          px ? ctx.lineTo(ox + px, sy) : ctx.moveTo(ox + px, sy);
+        } ctx.stroke();
+        // samples
+        const Ts = 1 / fs, pts = [];
+        for (let i = 0; i * Ts <= T; i++) {
+          const t = i * Ts, v = Math.cos(2 * Math.PI * f0 * (t + ph));
+          pts.push({ x: ox + (t / T) * pw, y: oy - v * (oy - 22), v });
+        }
+        // reconstructed
+        ctx.beginPath(); ctx.strokeStyle = C.grn; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.stroke(); ctx.setLineDash([]);
+        // stems
+        pts.forEach(p => {
+          ctx.strokeStyle = C.ora; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(p.x, oy); ctx.lineTo(p.x, p.y); ctx.stroke();
+          ctx.fillStyle = C.ora; ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      function loop(ts) { draw(ts); if (run) raf = requestAnimationFrame(loop); }
+      requestAnimationFrame(ts => { draw(ts); loop(ts); });
+    })();
+
+    /* ── ANIM 2: ALIASING ── */
+    (function () {
+      const a2f0 = document.getElementById('a2f0'), a2fs = document.getElementById('a2fs');
+      const f0v = document.getElementById('a2f0v'), fsv = document.getElementById('a2fsv');
+      const btn = document.getElementById('a2play'), stat = document.getElementById('a2stat');
+      let run = true, t0 = null;
+      a2f0.oninput = () => f0v.textContent = parseFloat(a2f0.value).toFixed(1) + ' Hz';
+      a2fs.oninput = () => fsv.textContent = parseFloat(a2fs.value).toFixed(1) + ' Hz';
+      btn.onclick = () => { run = !run; btn.textContent = run ? '⏸ Pause' : '▶ Play'; if (run) { t0 = null; requestAnimationFrame(loop); } };
+      function alias(f0, fs) { let best = f0; for (let k = -5; k <= 5; k++) { const fa = Math.abs(f0 - k * fs); if (fa <= fs / 2 + .001 && fa < best) best = fa; } return best; }
+      function draw(ts) {
+        const { ctx, w, h } = setup('c2'); clr(ctx, w, h);
+        const f0 = +a2f0.value, fs = +a2fs.value, T = 3, ox = 42, oy = h / 2, pw = w - ox - 16;
+        const ph = run ? ((ts - (t0 || ts)) / 1000) : 0; if (run && !t0) t0 = ts;
+        ctx.strokeStyle = C.bord; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
+        const bad = f0 > fs / 2;
+        // original
+        ctx.beginPath(); ctx.strokeStyle = C.blue; ctx.lineWidth = 1.8;
+        for (let px = 0; px <= pw; px++) { const t = (px / pw) * T, y = Math.cos(2 * Math.PI * f0 * (t + ph)); px ? ctx.lineTo(ox + px, oy - y * (oy - 22)) : ctx.moveTo(ox + px, oy - y * (oy - 22)); }
+        ctx.stroke();
+        // alias
+        if (bad) {
+          const fa = alias(f0, fs);
+          ctx.beginPath(); ctx.strokeStyle = C.red; ctx.lineWidth = 1.8; ctx.setLineDash([6, 3]);
+          for (let px = 0; px <= pw; px++) { const t = (px / pw) * T, y = Math.cos(2 * Math.PI * fa * (t + ph)); px ? ctx.lineTo(ox + px, oy - y * (oy - 22)) : ctx.moveTo(ox + px, oy - y * (oy - 22)); }
+          ctx.stroke(); ctx.setLineDash([]);
+        }
+        // samples
+        for (let i = 0; i / fs <= T; i++) {
+          const t = i / fs, v = Math.cos(2 * Math.PI * f0 * (t + ph));
+          const sx = ox + (t / T) * pw, sy = oy - v * (oy - 22);
+          ctx.strokeStyle = C.ora; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx, oy); ctx.lineTo(sx, sy); ctx.stroke();
+          ctx.fillStyle = C.ora; ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill();
+        }
+        const fa = alias(f0, fs);
+        if (bad) { stat.style.color = C.red; stat.textContent = `⚠ ALIASING! f₀=${f0}Hz > Fₛ/2=${(fs / 2).toFixed(1)}Hz → Alias at ${fa.toFixed(2)}Hz`; }
+        else { stat.style.color = C.grn; stat.textContent = `✓ No aliasing. f₀=${f0}Hz ≤ Fₛ/2=${(fs / 2).toFixed(1)}Hz → Perfect reconstruction`; }
+      }
+      function loop(ts) { draw(ts); if (run) requestAnimationFrame(loop); }
+      requestAnimationFrame(ts => { draw(ts); loop(ts); });
+    })();
+
+    /* ── ANIM 3: DT SIGNALS ── */
+    let sig = 'delta';
+    const sigDesc = {
+      delta: 'Unit Sample δ(n): value 1 at n=0, zero everywhere else. The fundamental building block — every signal is a sum of these.',
+      step: 'Unit Step u(n): value 1 for all n≥0, zero for n<0. Like a light switch turning on at n=0.',
+      rect: 'Rectangular window u(n)−u(n−6): exactly 6 ones from n=0 to n=5, then zero. Length-6 pulse.',
+      decay: '0.5ⁿu(n): decaying exponential. |0.5|<1 so it shrinks each step. Values: 1, 0.5, 0.25, 0.125... (stable!)',
+      grow: '2ⁿu(n): growing exponential. |2|>1 so it explodes each step: 1, 2, 4, 8, 16, 32... (unstable!)',
+      sine: 'sin(0.2πn): sinusoidal sequence. Periodic because 0.2 is rational. Period = 10 samples.',
+      neg: '(−0.5)ⁿu(n): alternating sign exponential. Values: 1, −0.5, 0.25, −0.125... |a|<1 so decays.',
+      custom: '2δ(n+1)+δ(n)−2δ(n−1): three weighted spikes. Spike +2 at n=−1, spike +1 at n=0, spike −2 at n=1.'
+    };
+    function getSigVal(sig, n) {
+      const u = n >= 0 ? 1 : 0;
+      if (sig === 'delta') return n === 0 ? 1 : 0;
+      if (sig === 'step') return u;
+      if (sig === 'rect') return (n >= 0 && n <= 5) ? 1 : 0;
+      if (sig === 'decay') return u * Math.pow(.5, n);
+      if (sig === 'grow') return u * Math.pow(2, n);
+      if (sig === 'sine') return Math.sin(.2 * Math.PI * n);
+      if (sig === 'neg') return u * Math.pow(-.5, n);
+      if (sig === 'custom') return (n === -1 ? 2 : 0) + (n === 0 ? 1 : 0) + (n === 1 ? -2 : 0);
+      return 0;
+    }
+    function setSig(s) { sig = s; document.getElementById('c3desc').textContent = sigDesc[s]; drawSig(); }
+    function drawSig() {
+      const { ctx, w, h } = setup('c3'); clr(ctx, w, h);
+      const nm = -8, nM = 8, vals = {};
+      for (let n = nm; n <= nM; n++)vals[n] = getSigVal(sig, n);
+      const all = Object.values(vals), mxAbs = Math.max(...all.map(Math.abs), .5);
+      const ox = w / 2, oy = h * .58, scale = (h * .46) / mxAbs;
+      const dx = (w - 60) / (nM - nm);
+      // axes
+      ctx.strokeStyle = C.bord; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, 10); ctx.lineTo(ox, h - 10); ctx.stroke();
+      // y-axis labels
+      ctx.fillStyle = C.mut; ctx.font = '9px IBM Plex Mono,monospace';
+      [1, 0.5, -0.5, -1].forEach(v => {
+        if (Math.abs(v) <= mxAbs) {
+          const py = oy - v * scale;
+          ctx.fillText(v.toString(), 3, py + 3);
+          ctx.strokeStyle = C.bord; ctx.lineWidth = .5; ctx.setLineDash([2, 4]);
+          ctx.beginPath(); ctx.moveTo(28, py); ctx.lineTo(w - 10, py); ctx.stroke(); ctx.setLineDash([]);
+        }
+      });
+      // n=0 marker
+      ctx.fillStyle = C.yel; ctx.font = 'bold 10px IBM Plex Mono,monospace';
+      ctx.fillText('↑n=0', ox - 18, oy + 20);
+      // stems
+      for (let n = nm; n <= nM; n++) {
+        const v = vals[n], px = 30 + (n - nm) * dx;
+        ctx.fillStyle = C.mut; ctx.font = '9px IBM Plex Mono,monospace';
+        ctx.fillText(n, px - 4, oy + (v >= 0 ? 14 : -22));
+        if (Math.abs(v) < .001) continue;
+        const py = oy - v * scale, col = v > 0 ? C.blue : C.red;
+        ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(px, oy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = C.wht; ctx.font = '10px IBM Plex Mono,monospace';
+        const lbl = (Math.round(v * 1000) / 1000).toString();
+        ctx.fillText(lbl, px - (lbl.length * 3), v > 0 ? py - 8 : py + 17);
+      }
+    }
+    setTimeout(drawSig, 100);
+
+    /* ── ANIM 4: CONVOLUTION ── */
+    let cPreset = 1, cStep = 0, cTimer = null;
+    const CPS = [
+      { h: [1, -1], x: [1, 2, 1] },
+      { h: [1, 1], x: [1, 2, 1] }
+    ];
+    function setCP(n) { cPreset = n; cStep = 0; stopCA(); drawConv(); }
+    function stopCA() { if (cTimer) { clearInterval(cTimer); cTimer = null; document.getElementById('cauto').textContent = '▶ Auto'; } }
+    document.getElementById('cprev').onclick = () => { stopCA(); cStep = Math.max(0, cStep - 1); drawConv(); };
+    document.getElementById('cnext').onclick = () => {
+      stopCA(); const p = CPS[cPreset - 1], mx = p.h.length + p.x.length - 1;
+      cStep = Math.min(mx, cStep + 1); drawConv();
+    };
+    document.getElementById('cauto').onclick = () => {
+      if (cTimer) { stopCA(); } else {
+        document.getElementById('cauto').textContent = '⏸ Stop';
+        const p = CPS[cPreset - 1], mx = p.h.length + p.x.length - 1;
+        cTimer = setInterval(() => { cStep = (cStep + 1) % (mx + 1); drawConv(); }, 850);
+      }
+    };
+    function drawConv() {
+      const { ctx, w, h } = setup('c4'); clr(ctx, w, h);
+      const p = CPS[cPreset - 1], { h: hA, x: xA } = p;
+      const yLen = hA.length + xA.length - 1;
+      const yA = new Array(yLen).fill(0);
+      for (let i = 0; i < xA.length; i++)for (let j = 0; j < hA.length; j++)yA[i + j] += xA[i] * hA[j];
+      const n = cStep, rH = h / 3, cols = yLen + 5, dx = (w - 56) / cols, offX = 28;
+      const stat = document.getElementById('c4stat');
+      function drawRow(arr, start, oy, col, hlIdx, lbl) {
+        ctx.fillStyle = C.mut; ctx.font = 'bold 11px IBM Plex Mono,monospace'; ctx.fillText(lbl, 2, oy + 4);
+        const mx = Math.max(...arr.map(Math.abs), .5);
+        arr.forEach((v, i) => {
+          const ni = start + i, px = offX + (ni + 2) * dx, stemH = rH * .38;
+          const py = oy - (v / mx) * stemH;
+          const hl = i === hlIdx, c = hl ? C.yel : col;
+          ctx.strokeStyle = c; ctx.lineWidth = hl ? 3 : 2.2;
+          ctx.beginPath(); ctx.moveTo(px, oy); ctx.lineTo(px, py); ctx.stroke();
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(px, py, hl ? 5 : 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = C.mut; ctx.font = '8px IBM Plex Mono,monospace'; ctx.fillText(ni, px - 4, oy + 11);
+          ctx.fillStyle = hl ? C.yel : C.wht; ctx.font = '10px IBM Plex Mono,monospace';
+          const lb = v.toString(); ctx.fillText(lb, px - (lb.length * 3), v >= 0 ? py - 8 : py + 16);
+        });
+      }
+      const oy1 = rH * .62, oy2 = rH * 1.62, oy3 = rH * 2.62;
+      [oy1, oy2, oy3].forEach(oy => { ctx.strokeStyle = C.bord; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke(); });
+      drawRow(xA, 0, oy1, C.blue, -1, 'x(k)');
+      // h(n-k): flipped and shifted
+      const flipped = [...hA].reverse();
+      const fStart = n - hA.length + 1;
+      drawRow(flipped, fStart, oy2, C.pur, -1, `h(${n}−k)`);
+      // highlight overlap
+      for (let k = 0; k < xA.length; k++) { const hi = n - k; if (hi >= 0 && hi < hA.length) { const px = offX + (k + 2) * dx; ctx.fillStyle = 'rgba(252,211,77,.08)'; ctx.fillRect(px - dx / 2, 0, dx, h * .78); } }
+      // y so far
+      const yNow = n < yLen ? yA.slice(0, n + 1) : yA;
+      drawRow(yNow, 0, oy3, C.grn, n < yLen ? n : -1, 'y(n)');
+      let cur = 0; for (let k = 0; k < xA.length; k++) { const hi = n - k; if (hi >= 0 && hi < hA.length) cur += xA[k] * hA[hi]; }
+      if (n < yLen) stat.textContent = `Step n=${n}: multiply overlapping samples, sum = ${cur}  →  y(${n})=${cur}  |  Full result: {${yA.join(', ')}}`;
+      else stat.textContent = `✓ Convolution complete!  y(n) = {${yA.join(', ')}}`;
+    }
+    setTimeout(drawConv, 120);
+
+    /* ── ANIM 5: DTFT ── */
+    let dfMode = 'd5', dfRaf = null;
+    const dfDesc = {
+      d5: '|X(ω)| = |2cos(5ω)| — oscillates between 0 and 2, period = 2π/5. Notches at ω=π/10, 3π/10, ...',
+      r2: '|X(ω)| = 2|cos(ω/2)| — low-pass shape. Max=2 at ω=0, zero at ω=π. Two-point moving average response.',
+      e95: '|X(ω)| peaks at ω=0 with gain=20. Rapidly drops off. Very strong low-pass (pole close to z=1).',
+      e5: '|X(ω)| peaks at ω=0 with gain=2. Gentle low-pass rolloff (pole at z=0.5, farther from unit circle).',
+      d0: '|X(ω)| = 1 (flat). A delta spike contains ALL frequencies equally — "white" signal spectrum.'
+    };
+    function Xw(m, om) {
+      if (m === 'd5') return Math.abs(2 * Math.cos(5 * om));
+      if (m === 'r2') return Math.abs(2 * Math.cos(om / 2));
+      if (m === 'e95') { const d = Math.sqrt(Math.max(.0001, 1.9025 - 1.9 * Math.cos(om))); return Math.min(25, 1 / d); }
+      if (m === 'e5') { const d = Math.sqrt(Math.max(.0001, 1.25 - Math.cos(om))); return Math.min(25, 1 / d); }
+      if (m === 'd0') return 1;
+      return 1;
+    }
+    function setDF(m) {
+      dfMode = m; document.getElementById('c5desc').textContent = dfDesc[m];
+      if (dfRaf) cancelAnimationFrame(dfRaf);
+      let sw = 0;
+      function fr() { drawDFTF(sw); sw += .05; if (sw < Math.PI + .05) dfRaf = requestAnimationFrame(fr); else drawDFTF(null); }
+      requestAnimationFrame(fr);
+    }
+    function drawDFTF(sw) {
+      const { ctx, w, h } = setup('c5'); clr(ctx, w, h);
+      const ox = 50, oy = h - 34, pw = w - ox - 18, ph = h - 58;
+      let mx = 0; for (let i = 0; i <= 300; i++)mx = Math.max(mx, Xw(dfMode, (i / 300) * Math.PI));
+      if (mx < .1) mx = .1; if (mx > 25) mx = 25;
+      // grid
+      ctx.strokeStyle = 'rgba(30,45,68,.7)'; ctx.lineWidth = .5;
+      [.25, .5, .75, 1].forEach(f => {
+        const y = oy - f * ph; ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + pw, y); ctx.stroke();
+        ctx.fillStyle = C.mut; ctx.font = '9px IBM Plex Mono,monospace';
+        ctx.fillText((f * mx).toFixed(1), 4, y + 4);
+      });
+      // axes
+      ctx.strokeStyle = C.bord; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(ox, 20); ctx.lineTo(ox, oy); ctx.lineTo(ox + pw, oy); ctx.stroke();
+      ctx.fillStyle = C.mut; ctx.font = '10px IBM Plex Mono,monospace';
+      ctx.fillText('0', ox - 8, oy + 12); ctx.fillText('π/2', ox + pw * .5 - 10, oy + 12); ctx.fillText('π', ox + pw - 6, oy + 12);
+      ctx.fillText('|X(ω)|', 2, 17); ctx.fillText('ω', ox + pw + 4, oy);
+      // fill
+      ctx.beginPath(); ctx.moveTo(ox, oy);
+      for (let i = 0; i <= 300; i++) {
+        const om = (i / 300) * Math.PI, v = Math.min(Xw(dfMode, om), mx);
+        const px = ox + (om / Math.PI) * pw, py = oy - (v / mx) * ph;
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      } ctx.lineTo(ox + pw, oy); ctx.closePath(); ctx.fillStyle = 'rgba(56,189,248,.1)'; ctx.fill();
+      // line
+      ctx.beginPath(); ctx.strokeStyle = C.blue; ctx.lineWidth = 2;
+      for (let i = 0; i <= 300; i++) {
+        const om = (i / 300) * Math.PI, v = Math.min(Xw(dfMode, om), mx);
+        const px = ox + (om / Math.PI) * pw, py = oy - (v / mx) * ph;
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      } ctx.stroke();
+      // sweep
+      if (sw !== null && sw <= Math.PI) {
+        const sx = ox + (sw / Math.PI) * pw, sv = Math.min(Xw(dfMode, sw), mx), sy = oy - (sv / mx) * ph;
+        ctx.strokeStyle = C.grn; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(sx, 20); ctx.lineTo(sx, oy); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = C.grn; ctx.beginPath(); ctx.arc(sx, sy, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = C.grn; ctx.font = '10px IBM Plex Mono,monospace';
+        const lx = sx + pw * sw / Math.PI > .7 * pw ? sx - 120 : sx + 6;
+        ctx.fillText(`ω=${sw.toFixed(2)}  |X|=${sv.toFixed(2)}`, lx, sy - 6);
+      }
+    }
+
+    window.addEventListener('load', () => { drawSig(); drawConv(); setDF('d5'); });
+    window.addEventListener('resize', () => { drawSig(); drawConv(); drawDFTF(null); });
+  </script>
+
+
+</body>
+
+</html>
